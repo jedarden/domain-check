@@ -399,8 +399,10 @@ Monitors external service availability and detects outages.
 
 **What It Monitors:**
 1. **Inference Gateway** - https://traefik-apexalgo-iad.tail1b1987.ts.net:8444/health
-2. **Argo Workflows** - https://argo-ci.ardenone.com
-3. **ArgoCD API** - https://argocd-ro-ardenone-manager-ts.ardenone.com:8444
+2. **ArgoCD API** - https://argocd-ro-ardenone-manager-ts.ardenone.com:8444
+
+(The former Argo Workflows UI check against `argo-ci.ardenone.com` is gone with
+iad-ci's retirement; CI status is read from the ardenone-cluster `ci` lane.)
 
 **Features:**
 - HTTP status code checking with configurable timeout

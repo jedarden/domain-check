@@ -1062,23 +1062,13 @@ Run `vegeta` at 50 req/s for 10 minutes from randomized IPs. Monitor memory via 
 
 ### CI Pipeline
 
-CI/CD runs on Argo Workflows in the `iad-ci` cluster (Rackspace Spot, us-east-iad-1). The WorkflowTemplate `domain-check-build` in `jedarden/declarative-config` handles Docker builds → `ronaldraygun/domain-check`.
+CI belongs on the **ardenone-cluster Argo Workflows `ci` lane** (iad-ci is retired: unschedulable since 2026-11-30, hard stop 2026-12-08 17:00 CT; nothing may depend on it). domain-check's pipeline (image build plus GoReleaser release) is **NEEDS-PORT on ardenone-cluster, tracked by declarat-33d4f455** (`declarative-config/docs/spot-exit/ci-move-list.md` rows 20 and 29); until it is ported, no CI runs on push. Lane facts: shared `argo-ci-templates` library in `declarative-config/k8s/ardenone-cluster/ci/`, one ci-generic Sensor (`k8s/ardenone-cluster/argo-events/ci-generic-sensor.yml`), Forgejo push webhooks to `https://webhooks-ardenone-cluster.ardenone.com/ci-push`; read-only status: `kubectl --server=http://traefik-ardenone-cluster:8001 -n ci get workflows`. Until 2026-12, CI ran on iad-ci (Rackspace Spot) as WorkflowTemplate `domain-check-build` (Docker build → `ronaldraygun/domain-check`).
 
 Go tests and lint run locally under cgroup limits (CPUQuota=200%, MemoryMax=6G). CI is limited to Docker image builds via Argo Workflows.
 
-Manual workflow submission:
-```bash
-kubectl --kubeconfig=/home/coding/.kube/iad-ci.kubeconfig create -f - <<EOF
-apiVersion: argoproj.io/v1alpha1
-kind: Workflow
-metadata:
-  generateName: domain-check-build-manual-
-  namespace: argo-workflows
-spec:
-  workflowTemplateRef:
-    name: domain-check-build
-EOF
-```
+Manual workflow submission: agents have no write path to the ardenone-cluster `ci` lane;
+runs come from the ci-generic Sensor once the repo is ported. (The old iad-ci
+`kubectl --kubeconfig=~/.kube/iad-ci.kubeconfig create` recipe is retired.)
 
 #### CI Guarantees
 

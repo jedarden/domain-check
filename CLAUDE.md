@@ -59,7 +59,7 @@ All cluster manifests (Deployment, Service, IngressRoute, etc.) live in **jedard
 
 ## CI/CD
 
-**GitHub Actions is intentionally disabled.** This project uses Argo Workflows for CI/CD on the `iad-ci` cluster. The WorkflowTemplate `domain-check-build` in `jedarden/declarative-config` handles Docker builds → `ronaldraygun/domain-check`. Do not re-enable GitHub Actions workflows.
+**GitHub Actions is intentionally disabled.** Do not re-enable GitHub Actions workflows. CI belongs on the **ardenone-cluster Argo Workflows `ci` lane** (iad-ci is retired: unschedulable since 2026-11-30, hard stop 2026-12-08 17:00 CT; nothing may depend on it). domain-check's pipeline (image build plus GoReleaser release) is **NEEDS-PORT on ardenone-cluster, tracked by declarat-33d4f455** (`declarative-config/docs/spot-exit/ci-move-list.md` rows 20 and 29); until it is ported, no CI runs on push. Lane facts: shared `argo-ci-templates` library in `declarative-config/k8s/ardenone-cluster/ci/`, one ci-generic Sensor (`k8s/ardenone-cluster/argo-events/ci-generic-sensor.yml`), Forgejo push webhooks to `https://webhooks-ardenone-cluster.ardenone.com/ci-push`; read-only status: `kubectl --server=http://traefik-ardenone-cluster:8001 -n ci get workflows`. The old iad-ci template was `domain-check-build` (Docker build → `ronaldraygun/domain-check`).
 
 ## Dependencies
 

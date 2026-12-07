@@ -425,11 +425,13 @@ cat .beads/logs/repo-health.log | tail -50
 The `domain-check-build` Argo Workflow includes a repository health check step. Verify it's running:
 
 ```bash
-# Check recent workflow runs
-kubectl --kubeconfig=/home/coding/.kube/iad-ci.kubeconfig \
-  get workflows -n argo-workflows \
-  -l workflows.argoproj.io/workflow-template=domain-check-build \
-  --sort-by=.metadata.creationTimestamp | tail -5
+# Check recent workflow runs on the ardenone-cluster ci lane (read-only proxy).
+# iad-ci is retired; domain-check's pipeline is NEEDS-PORT (ci-move-list rows
+# 20, 29, tracked by declarat-33d4f455), so this lists nothing until it is ported.
+kubectl --server=http://traefik-ardenone-cluster:8001 \
+  get workflows -n ci -o json \
+  | jq -r '.items[] | select(.metadata.name | test("domain-check")) | [.metadata.creationTimestamp, .metadata.name, .status.phase] | @tsv' \
+  | sort | tail -5
 ```
 
 **CPU Saturation Monitoring**
