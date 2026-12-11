@@ -190,7 +190,7 @@ From CLAUDE.md (authoritative source); monitors already alert at these lines:
 80 %), disk < 30 GB, repo size > 1 GB, loose objects > 500 MB, **crash surge = 10+ crashes in
 10 minutes → INFRASTRUCTURE EVENT** (stop per-bead investigation; treat as system-wide).
 
-**Gateway:** check with `curl -skf --max-time 5 https://traefik-apexalgo-iad.tail1b1987.ts.net:8444/health`
+**Gateway:** check with `curl -skf --max-time 5 https://traefik-ardenone-cluster.tail1b1987.ts.net:8444/health`
 — the `-k` is required (self-signed cert); plain `-sf` fails curl 60 while the gateway is fine.
 
 **Escalation actions:** Warning → finish in-flight work, do not start new dispatches, re-run §1.

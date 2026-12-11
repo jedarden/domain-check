@@ -14,12 +14,13 @@ import (
 const DefaultHealthCheckTimeout = 5 * time.Second
 
 // DefaultGatewayURL is the lab inference gateway's health endpoint, as used by
-// the documented pre-flight check. The gateway serves a self-signed
-// certificate, which is why GatewayTarget sets InsecureSkipVerify.
+// the documented pre-flight check (the ardenone-cluster zai-proxy; the
+// apexalgo-iad route died with the 2026-12-08 Spot exit). The gateway serves a
+// certificate from a private CA, which is why GatewayTarget sets InsecureSkipVerify.
 //
 // Override it with the healthcheck command's --url flag (or Target.URL) for
 // any other deployment.
-const DefaultGatewayURL = "https://traefik-apexalgo-iad.tail1b1987.ts.net:8444/health"
+const DefaultGatewayURL = "https://traefik-ardenone-cluster.tail1b1987.ts.net:8444/health"
 
 // Target describes an HTTP endpoint to probe for availability.
 type Target struct {

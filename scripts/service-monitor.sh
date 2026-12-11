@@ -6,7 +6,7 @@
 set -euo pipefail
 
 # Configuration
-INFERENCE_GATEWAY="https://traefik-apexalgo-iad.tail1b1987.ts.net:8444/health"
+INFERENCE_GATEWAY="https://traefik-ardenone-cluster.tail1b1987.ts.net:8444/health"
 TIMEOUT=5
 RETRIES=3
 RETRY_DELAY=2
@@ -40,7 +40,7 @@ check_inference_gateway() {
         log_info "Checking inference gateway (attempt $attempt/$RETRIES)..."
 
         # Capture HTTP status code and body. -k is required: the gateway serves
-        # a self-signed cert, so without it curl exits 60 and this reports a
+        # a private-CA cert, so without it curl exits 60 and this reports a
         # healthy gateway as down every run (see docs on the gateway health
         # check in CLAUDE.md and the cert false-alarm investigation).
         response=$(curl -sk -w "\n%{http_code}" -m "$TIMEOUT" "$INFERENCE_GATEWAY" 2>&1 || echo "000")

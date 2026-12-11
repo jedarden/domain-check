@@ -191,7 +191,7 @@ consecutive successes close the circuit. If the breaker keeps re-opening, the
 dependency is still failing — that is the signal, not a bug in domain-check.
 
 **4. Fix the dependency, not the retry logic.** The documented shell probe for
-the inference gateway is `curl -skf https://traefik-apexalgo-iad.tail1b1987.ts.net:8444/health`
+the inference gateway is `curl -skf https://traefik-ardenone-cluster.tail1b1987.ts.net:8444/health`
 — note `-k`: the gateway serves a self-signed certificate, and plain `-sf`
 fails with curl 60 while the gateway is actually fine. `domain-check healthcheck`
 already tolerates the self-signed certificate for its default target.

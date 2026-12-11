@@ -169,7 +169,7 @@ Before starting tasks that depend on external services:
 
 ```bash
 # Check inference gateway availability
-curl -sf --max-time 5 https://traefik-apexalgo-iad.tail1b1987.ts.net:8444/health || echo "Gateway down"
+curl -sf --max-time 5 https://traefik-ardenone-cluster.tail1b1987.ts.net:8444/health || echo "Gateway down"
 
 # Check system resources
 free -h                    # Memory: Need 10GB+ available

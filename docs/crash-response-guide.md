@@ -315,7 +315,7 @@ time from the needle worker log's `agent.completed` record for the bead/agent, a
 - [ ] Check service availability
   ```bash
   # For inference gateway (zai provider):
-  curl -f --max-time 5 https://traefik-apexalgo-iad.tail1b1987.ts.net:8444/health || echo "Gateway down"
+  curl -f --max-time 5 https://traefik-ardenone-cluster.tail1b1987.ts.net:8444/health || echo "Gateway down"
   
   # Or use the preflight check script:
   ./scripts/preflight-health-check.sh --verbose
@@ -513,7 +513,7 @@ exit 1 means no bound is in force or threads are unpinned.
 - Inference gateway unavailable
 
 **Action:**
-- ⚠️ Check gateway status: `curl https://traefik-apexalgo-iad.tail1b1987.ts.net:8444/health`
+- ⚠️ Check gateway status: `curl https://traefik-ardenone-cluster.tail1b1987.ts.net:8444/health`
 - ⚠️ Retry task when service restored
 - ✅ NO code changes needed
 
@@ -642,7 +642,7 @@ when to escalate. Phase references point into the Investigation Checklist above.
 ### Runbook C — Crash alert, exit 1 HTTP 503/502 (service failure)
 
 1. Confirm the gateway is actually down **with the right probe**:
-   `curl -skf --max-time 5 https://traefik-apexalgo-iad.tail1b1987.ts.net:8444/health`.
+   `curl -skf --max-time 5 https://traefik-ardenone-cluster.tail1b1987.ts.net:8444/health`.
    Plain `-sf` fails curl 60 on the self-signed cert while the gateway is fine — a
    documented false alarm.
 2. Gateway up → transient blip at crash time: retry with backoff
@@ -905,7 +905,7 @@ If you need to customize the checks, here's the manual approach:
 # Manual pre-flight health check
 
 # Check inference gateway
-GATEWAY_URL="https://traefik-apexalgo-iad.tail1b1987.ts.net:8444/health"
+GATEWAY_URL="https://traefik-ardenone-cluster.tail1b1987.ts.net:8444/health"
 if ! curl -sf --max-time 5 "$GATEWAY_URL" > /dev/null; then
   echo "ERROR: Inference gateway unavailable"
   echo "Deferring task until service is healthy"

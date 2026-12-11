@@ -34,7 +34,7 @@ This directory contains utility scripts for the domain-check project.
 **Environment Variables:**
 ```bash
 # Inference gateway health endpoint
-export INFERENCE_GATEWAY_URL="https://traefik-apexalgo-iad.tail1b1987.ts.net:8444/health"
+export INFERENCE_GATEWAY_URL="https://traefik-ardenone-cluster.tail1b1987.ts.net:8444/health"
 
 # Minimum available memory in GB
 export MIN_AVAILABLE_MEM_GB=10
@@ -398,7 +398,7 @@ Monitors external service availability and detects outages.
 ```
 
 **What It Monitors:**
-1. **Inference Gateway** - https://traefik-apexalgo-iad.tail1b1987.ts.net:8444/health
+1. **Inference Gateway** - https://traefik-ardenone-cluster.tail1b1987.ts.net:8444/health
 2. **ArgoCD API** - https://argocd-ro-ardenone-manager-ts.ardenone.com:8444
 
 (The former Argo Workflows UI check against `argo-ci.ardenone.com` is gone with
